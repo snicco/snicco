@@ -104,7 +104,7 @@ final class GetAllPackagesTest extends TestCase
         $provider = new PackageProvider($this->valid_fixtures_dir, $this->package_dir_no_composer_json);
 
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('does not exist');
+        $this->expectExceptionMessage('/package/composer.json');
         $provider->getAll();
     }
 
