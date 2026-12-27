@@ -1,3 +1,10 @@
+# [2.0.0-beta.11](https://github.com/snicco/snicco/compare/v2.0.0-beta.10...v2.0.0-beta.11) (2026-12-27)
+
+
+### Bug Fixes
+
+* **monorepo:** publish packages with a supported php version ([cb76a80](https://github.com/snicco/snicco/commit/cb76a80613842ceb1d2cd4f33c7b80945e6c8e5e))
+
 # [2.0.0-beta.10](https://github.com/snicco/snicco/compare/v2.0.0-beta.9...v2.0.0-beta.10) (2026-12-27)
 
 
