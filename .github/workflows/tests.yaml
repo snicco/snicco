@@ -7,7 +7,7 @@ jobs:
 
   should_run:
     name: 'Generate diff'
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-24.04
     outputs:
       diff: ${{ steps.get_diff.outputs.php }}
     steps:
@@ -29,7 +29,7 @@ jobs:
   phpunit_tests:
     name: 'PHPUnit tests'
     needs: should_run
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-24.04
     if: ${{ needs.should_run.outputs.diff == 'true' }}
     strategy:
       fail-fast: false
@@ -62,7 +62,7 @@ jobs:
   codeception_tests:
     name: 'Codeception tests'
     needs: should_run
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-24.04
     if: ${{ needs.should_run.outputs.diff == 'true' }}
     strategy:
       fail-fast: false
@@ -97,7 +97,6 @@ jobs:
         uses: shivammathur/setup-php@16011a795d747d5f45038f96371c3b98aec5669d
         with:
           php-version: ${{ matrix.php }}
-          tools: wp-cli
           coverage: none
           ini-values: error_reporting=E_ALL
 
@@ -105,6 +104,14 @@ jobs:
         uses: ramsey/composer-install@v1
         with:
           dependency-versions: ${{ matrix.dependencies }}
+
+      # The setup action downloads WP-CLI without retrying and continues if that fails.
+      - name: 'Install WP-CLI'
+        run: |
+          curl -fsSL --retry 8 --retry-all-errors --retry-max-time 180 -o wp-cli.phar https://github.com/wp-cli/wp-cli/releases/download/v3.0.1/wp-cli-3.0.1.phar
+          chmod +x wp-cli.phar
+          sudo mv wp-cli.phar /usr/local/bin/wp
+          wp --version
 
       # The config values must match the ones in env.testing.dist
       - name: 'Download WordPress [${{ matrix.wp }}]'
@@ -129,7 +136,7 @@ jobs:
     name: 'Tests'
     if: always()
     needs: [ phpunit_tests, codeception_tests ]
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-24.04
     steps:
       - name: 'Verify PHPUnit'
         run: |
