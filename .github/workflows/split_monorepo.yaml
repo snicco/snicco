@@ -55,6 +55,12 @@ jobs:
           git_commit_gpgsign: true
           git_config_global: true
 
+      - name: 'Setup PHP@7.4'
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: 7.4
+          coverage: none
+
       - name: 'Install composer dependencies'
         uses: "ramsey/composer-install@v1"
 
