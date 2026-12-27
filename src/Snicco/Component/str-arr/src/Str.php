@@ -297,7 +297,7 @@ final class Str
     /**
      * @psalm-pure
      */
-    public static function substr(string $subject, int $start, int $length = null): string
+    public static function substr(string $subject, int $start, ?int $length = null): string
     {
         return mb_substr($subject, $start, $length, 'UTF-8');
     }

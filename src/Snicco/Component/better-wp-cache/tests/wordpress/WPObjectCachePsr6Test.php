@@ -179,7 +179,7 @@ final class WPObjectCachePsr6Test extends WPTestCase
                 string $key,
                 string $group = '',
                 bool $force = false,
-                bool &$found = null
+                ?bool &$found = null
             ): stdClass {
                 return new stdClass();
             }
@@ -214,7 +214,7 @@ final class WPObjectCachePsr6Test extends WPTestCase
                     string $key,
                     string $group = '',
                     bool $force = false,
-                    bool &$found = null
+                    ?bool &$found = null
                 ): string {
                     $found = true;
 

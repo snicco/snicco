@@ -203,7 +203,7 @@ final class TestableEventDispatcher implements EventDispatcher
     /**
      * @return Event[]
      */
-    private function getDispatched(string $event_name, Closure $callback_condition = null): array
+    private function getDispatched(string $event_name, ?Closure $callback_condition = null): array
     {
         $passed = [];
 

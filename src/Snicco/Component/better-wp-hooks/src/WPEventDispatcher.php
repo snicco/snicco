@@ -17,7 +17,7 @@ final class WPEventDispatcher implements EventDispatcher
 
     private WPHookAPI $wp;
 
-    public function __construct(EventDispatcher $dispatcher, WPHookAPI $wp = null)
+    public function __construct(EventDispatcher $dispatcher, ?WPHookAPI $wp = null)
     {
         $this->dispatcher = $dispatcher;
         $this->wp = $wp ?: new WPHookAPI();

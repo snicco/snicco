@@ -20,15 +20,15 @@ use function time;
 
 trait SessionHelpers
 {
-    public function newSession(?SessionId $id = null, array $data = [], int $now = null): Session
+    public function newSession(?SessionId $id = null, array $data = [], ?int $now = null): Session
     {
         return new ReadWriteSession($id ?? SessionId::new(), $data, $now ?? time());
     }
 
     public function getSessionManager(
-        SessionConfig $config = null,
-        SessionDriver $driver = null,
-        SessionEventDispatcher $dispatcher = null
+        ?SessionConfig $config = null,
+        ?SessionDriver $driver = null,
+        ?SessionEventDispatcher $dispatcher = null
     ): SessionManagerInterface {
         return new SessionManger(
             $config ?? SessionConfig::fromDefaults('snicco_test_cookie'),

@@ -13,7 +13,7 @@ final class CustomNameEvent implements ExposeToWP, Event
 
     private ?string $name;
 
-    public function __construct(string $value, string $name = null)
+    public function __construct(string $value, ?string $name = null)
     {
         $this->value = $value;
         $this->name = $name;

@@ -21,7 +21,7 @@ final class InMemoryDriver implements UserSessionsDriver
 
     private bool $fail_gc;
 
-    public function __construct(Clock $clock = null, bool $fail_gc = false)
+    public function __construct(?Clock $clock = null, bool $fail_gc = false)
     {
         $this->clock = $clock ?? SystemClock::fromUTC();
         $this->fail_gc = $fail_gc;

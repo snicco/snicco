@@ -238,7 +238,7 @@ final class ViewComposerCollectionTest extends TestCase
         return new View($view_name, FilePath::fromString($file), PHPViewFactory::class, $context);
     }
 
-    private function newViewComposerCollection(GlobalViewContext $global_view_context = null): ViewContextResolver
+    private function newViewComposerCollection(?GlobalViewContext $global_view_context = null): ViewContextResolver
     {
         return new ViewContextResolver($global_view_context ?: new GlobalViewContext(), $this->factory);
     }

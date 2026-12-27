@@ -28,7 +28,7 @@ final class WPDBSessionDriver implements UserSessionsDriver
     /**
      * @param non-empty-string $table_name
      */
-    public function __construct(string $table_name, BetterWPDB $db, Clock $clock = null)
+    public function __construct(string $table_name, BetterWPDB $db, ?Clock $clock = null)
     {
         $this->table_name = $table_name;
         $this->db = $db;

@@ -34,7 +34,7 @@ final class WPObjectCachePsr6 implements CacheItemPoolInterface
      *
      * @internal
      */
-    public function __construct(string $group, WPCacheAPI $wp_object_cache = null)
+    public function __construct(string $group, ?WPCacheAPI $wp_object_cache = null)
     {
         $this->wp_cache_group = $group;
         $this->wp_object_cache = $wp_object_cache ?: new WPCacheAPI();

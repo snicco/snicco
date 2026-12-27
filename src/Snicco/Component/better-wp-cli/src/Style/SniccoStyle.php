@@ -56,8 +56,8 @@ final class SniccoStyle
         Input $input,
         Output $output,
         bool $write_to_stderr_if_available = true,
-        bool $is_windows = null,
-        bool $tty_available = null
+        ?bool $is_windows = null,
+        ?bool $tty_available = null
     ) {
         $this->input = $input;
         if ($write_to_stderr_if_available && $output instanceof ConsoleOutputInterface) {
@@ -195,7 +195,7 @@ final class SniccoStyle
         return $this->ask($question, '', true);
     }
 
-    public function confirm(string $question, bool $default = true, int $attempts = null): bool
+    public function confirm(string $question, bool $default = true, ?int $attempts = null): bool
     {
         $default_answer = $default ? 'yes' : 'no';
 

@@ -26,7 +26,7 @@ final class WPDBSignedUrlStorage implements SignedUrlStorage
     /**
      * @param non-empty-string $table_name
      */
-    public function __construct(BetterWPDB $db, string $table_name, Clock $clock = null)
+    public function __construct(BetterWPDB $db, string $table_name, ?Clock $clock = null)
     {
         $this->db = $db;
         $this->table_name = $table_name;

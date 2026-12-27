@@ -145,7 +145,7 @@ class BetterWPAPI
     /**
      * @return false|mixed
      */
-    public function cacheGet(string $key, string $group = '', bool $force = false, bool &$found = null)
+    public function cacheGet(string $key, string $group = '', bool $force = false, ?bool &$found = null)
     {
         return wp_cache_get($key, $group, $force, $found);
     }

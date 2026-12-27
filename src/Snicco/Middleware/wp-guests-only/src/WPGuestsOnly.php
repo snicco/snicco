@@ -19,7 +19,7 @@ final class WPGuestsOnly extends Middleware
 
     private string $json_message;
 
-    public function __construct(string $redirect_to = null, string $json_message = null, BetterWPAPI $wp = null)
+    public function __construct(?string $redirect_to = null, ?string $json_message = null, ?BetterWPAPI $wp = null)
     {
         $this->redirect_to = $redirect_to;
         $this->json_message = $json_message ?: 'You are already authenticated';

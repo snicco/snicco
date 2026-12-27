@@ -35,7 +35,7 @@ final class NegotiateContent extends Middleware
      * }
      * > $content_types
      */
-    public function __construct(array $languages, array $content_types = null, array $charsets = null)
+    public function __construct(array $languages, ?array $content_types = null, ?array $charsets = null)
     {
         $this->languages = $languages;
         $this->charsets = $charsets ?: ['UTF-8'];

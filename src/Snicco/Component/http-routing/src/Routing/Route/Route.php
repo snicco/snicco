@@ -106,7 +106,7 @@ final class Route
     private function __construct(
         string $pattern,
         $controller,
-        string $name = null,
+        ?string $name = null,
         array $methods = self::ALL_METHODS,
         string $namespace = ''
     ) {
@@ -141,7 +141,7 @@ final class Route
     public static function create(
         string $pattern,
         $controller,
-        string $name = null,
+        ?string $name = null,
         array $methods = self::ALL_METHODS,
         string $namespace = ''
     ): Route {

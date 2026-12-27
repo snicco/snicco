@@ -16,7 +16,7 @@ final class CantSendEmailWithWPMail extends RuntimeException implements CantSend
 {
     private string $debug_data;
 
-    public function __construct(string $message = '', string $debug_data = '', Throwable $previous = null)
+    public function __construct(string $message = '', string $debug_data = '', ?Throwable $previous = null)
     {
         parent::__construct($message, 0, $previous);
         $this->debug_data = $debug_data;

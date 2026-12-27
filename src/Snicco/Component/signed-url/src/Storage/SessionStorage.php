@@ -32,7 +32,7 @@ final class SessionStorage implements SignedUrlStorage
      *
      * @codeCoverageIgnore
      */
-    public function __construct(&$storage, Clock $clock = null)
+    public function __construct(&$storage, ?Clock $clock = null)
     {
         if ($storage instanceof ArrayAccess) {
             $this->storage = $storage;

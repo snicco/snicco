@@ -18,7 +18,7 @@ final class Bundle1 implements Bundle
 
     private ?string $alias;
 
-    public function __construct(string $alias = null)
+    public function __construct(?string $alias = null)
     {
         $this->alias = $alias;
     }

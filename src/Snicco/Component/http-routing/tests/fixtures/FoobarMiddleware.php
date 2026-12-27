@@ -16,7 +16,7 @@ final class FoobarMiddleware extends Middleware
 {
     private string $val;
 
-    public function __construct(string $foo = null, string $bar = null)
+    public function __construct(?string $foo = null, ?string $bar = null)
     {
         if (! $foo && ! $bar) {
             $this->val = 'foobar_middleware';

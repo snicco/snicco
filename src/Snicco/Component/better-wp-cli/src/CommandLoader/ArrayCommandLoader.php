@@ -30,7 +30,7 @@ final class ArrayCommandLoader implements CommandLoader
      * @param array<class-string<T>>           $command_classes
      * @param callable(class-string<T>):T|null $instantiate_command
      */
-    public function __construct(array $command_classes, callable $instantiate_command = null)
+    public function __construct(array $command_classes, ?callable $instantiate_command = null)
     {
         $this->command_classes = $command_classes;
         $this->instantiate_command = $instantiate_command ?: [$this, 'instantiateCommand'];

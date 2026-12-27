@@ -30,7 +30,7 @@ final class SignedUrlValidator
 
     private HMAC $hmac;
 
-    public function __construct(SignedUrlStorage $storage, HMAC $hmac, Clock $clock = null)
+    public function __construct(SignedUrlStorage $storage, HMAC $hmac, ?Clock $clock = null)
     {
         $this->storage = $storage;
         $this->hmac = $hmac;

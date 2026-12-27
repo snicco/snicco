@@ -18,7 +18,7 @@ final class StdErrLogger extends AbstractLogger
 
     private string $channel;
 
-    public function __construct(string $channel, Formatter $formatter = null)
+    public function __construct(string $channel, ?Formatter $formatter = null)
     {
         $this->channel = $channel;
         $this->formatter = $formatter ?: new HumanReadableFormatter();

@@ -395,7 +395,7 @@ final class BrowserTest extends WPTestCase
     /**
      * @param array<string,mixed> $server
      */
-    private function getBrowser(array $server = [], CookieJar $cookies = null, ?Kernel $kernel = null): Browser
+    private function getBrowser(array $server = [], ?CookieJar $cookies = null, ?Kernel $kernel = null): Browser
     {
         $kernel = $kernel ?: $this->getNewKernel();
         $kernel->boot();

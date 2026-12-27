@@ -21,7 +21,7 @@ final class AuthorizeWPCap implements MiddlewareInterface
 
     private BetterWPAPI $wp;
 
-    public function __construct(string $capability, int $object_id = null, BetterWPAPI $wp = null)
+    public function __construct(string $capability, ?int $object_id = null, ?BetterWPAPI $wp = null)
     {
         $this->wp = $wp ?: new BetterWPAPI();
         $this->capability = $capability;

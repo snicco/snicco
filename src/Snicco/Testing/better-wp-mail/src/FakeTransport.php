@@ -30,7 +30,7 @@ final class FakeTransport implements Transport
      */
     private array $sent_mails = [];
 
-    public function __construct(WPMailAPI $wp = null)
+    public function __construct(?WPMailAPI $wp = null)
     {
         $this->wp = $wp ?? new WPMailAPI();
     }

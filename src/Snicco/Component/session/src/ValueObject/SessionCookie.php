@@ -46,7 +46,7 @@ final class SessionCookie
         bool $http_only = true,
         bool $secure = true,
         string $path = '/',
-        string $domain = null,
+        ?string $domain = null,
         string $same_site = 'Lax'
     ) {
         $this->cookie_name = $cookie_name;
