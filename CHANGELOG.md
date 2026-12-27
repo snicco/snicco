@@ -1,3 +1,11 @@
+# [2.0.0-beta.10](https://github.com/snicco/snicco/compare/v2.0.0-beta.9...v2.0.0-beta.10) (2026-12-27)
+
+
+### Bug Fixes
+
+* **better-wpdb:** avoid deprecated reflection call on php 8.5 ([e2a8ff9](https://github.com/snicco/snicco/commit/e2a8ff9e7fb040287dc33457350a78735c0f6b91))
+* declare nullable parameters explicitly ([e03266a](https://github.com/snicco/snicco/commit/e03266ad1c5d5e1ee764921a6fb9b6ad4301ceec))
+
 # [2.0.0-beta.9](https://github.com/snicco/snicco/compare/v2.0.0-beta.8...v2.0.0-beta.9) (2024-09-07)
 
 
