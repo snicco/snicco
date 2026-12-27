@@ -17,7 +17,7 @@ final class AuthenticateWPUser extends Middleware
 {
     private BetterWPAPI $wp;
 
-    public function __construct(BetterWPAPI $wp = null)
+    public function __construct(?BetterWPAPI $wp = null)
     {
         $this->wp = $wp ?: new BetterWPAPI();
     }

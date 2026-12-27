@@ -1037,7 +1037,7 @@ final class ReadWriteSessionTest extends TestCase
         $this->assertFalse($session->isNew());
     }
 
-    private function newSession(string $id = null, array $data = []): ReadWriteSession
+    private function newSession(?string $id = null, array $data = []): ReadWriteSession
     {
         $id = $id ? SessionId::fromCookieId($id) : SessionId::new();
 
@@ -1056,7 +1056,7 @@ final class ReadWriteSessionTest extends TestCase
     }
 
     private function newPersistedSession(
-        string $id = null,
+        ?string $id = null,
         array $data = [],
         ?InMemoryDriver $driver = null
     ): ReadWriteSession {

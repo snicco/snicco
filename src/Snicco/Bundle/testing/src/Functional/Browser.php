@@ -61,8 +61,8 @@ final class Browser extends AbstractBrowser
         AdminAreaPrefix $admin_area_prefix,
         ApiRequestDetector $api_request_detector,
         array $server = [],
-        History $history = null,
-        CookieJar $cookieJar = null
+        ?History $history = null,
+        ?CookieJar $cookieJar = null
     ) {
         parent::__construct($server, $history, $cookieJar);
         $this->http_kernel = $http_kernel;

@@ -24,7 +24,7 @@ class HttpException extends RuntimeException
         string $message,
         array $response_headers = [],
         int $code = 0,
-        Throwable $previous = null
+        ?Throwable $previous = null
     ) {
         $this->status_code = $status_code;
         $this->response_headers = $response_headers;

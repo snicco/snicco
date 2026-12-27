@@ -179,7 +179,7 @@ abstract class HttpRunnerTestCase extends TestCase
         $this->middleware_priority = $priority;
     }
 
-    final protected function generator(UrlGenerationContext $context = null): UrlGenerator
+    final protected function generator(?UrlGenerationContext $context = null): UrlGenerator
     {
         $this->routing = $this->newRoutingFacade(null, null, $context);
 
@@ -258,9 +258,9 @@ abstract class HttpRunnerTestCase extends TestCase
     }
 
     protected function newRoutingFacade(
-        RouteLoader $loader = null,
+        ?RouteLoader $loader = null,
         ?RouteCache $cache = null,
-        UrlGenerationContext $context = null
+        ?UrlGenerationContext $context = null
     ): Router {
         $routing = new Router(
             $context ?: new UrlGenerationContext($this->app_domain),

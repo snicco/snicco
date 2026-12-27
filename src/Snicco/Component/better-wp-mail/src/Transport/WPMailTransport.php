@@ -21,7 +21,7 @@ final class WPMailTransport implements Transport
 {
     private WPMailAPI $wp;
 
-    public function __construct(WPMailAPI $wp = null)
+    public function __construct(?WPMailAPI $wp = null)
     {
         $this->wp = $wp ?: new WPMailAPI();
     }

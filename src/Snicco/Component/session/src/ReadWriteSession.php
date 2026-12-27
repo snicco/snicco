@@ -191,7 +191,7 @@ final class ReadWriteSession implements Session
     /**
      * @psalm-suppress MixedAssignment
      */
-    public function hasOldInput(string $key = null): bool
+    public function hasOldInput(?string $key = null): bool
     {
         $old = $this->oldInput($key);
 
@@ -205,7 +205,7 @@ final class ReadWriteSession implements Session
      *
      * @param mixed|null $default
      */
-    public function oldInput(string $key = null, $default = null)
+    public function oldInput(?string $key = null, $default = null)
     {
         $old = $this->get('_old_input', []);
 

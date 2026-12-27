@@ -30,7 +30,7 @@ final class MailDefaults
         $this->reply_to_email = empty($reply_to_email) ? $this->from_email : $reply_to_email;
     }
 
-    public static function fromWordPressSettings(WPMailAPI $wp = null): MailDefaults
+    public static function fromWordPressSettings(?WPMailAPI $wp = null): MailDefaults
     {
         $wp = $wp ?: new WPMailAPI();
 

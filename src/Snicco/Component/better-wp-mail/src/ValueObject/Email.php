@@ -248,7 +248,7 @@ class Email
         return $new;
     }
 
-    final public function addAttachment(string $path, string $name = null, string $content_type = null): Email
+    final public function addAttachment(string $path, ?string $name = null, ?string $content_type = null): Email
     {
         $new = clone $this;
         $new->attachments[] = Attachment::fromPath($path, $name, $content_type);
@@ -259,7 +259,7 @@ class Email
     /**
      * @param resource|string $data
      */
-    final public function addBinaryAttachment($data, string $name, string $content_type = null): Email
+    final public function addBinaryAttachment($data, string $name, ?string $content_type = null): Email
     {
         $new = clone $this;
         $new->attachments[] = Attachment::fromData($data, $name, $content_type);
@@ -267,7 +267,7 @@ class Email
         return $new;
     }
 
-    final public function addEmbed(string $path, string $name = null, string $content_type = null): Email
+    final public function addEmbed(string $path, ?string $name = null, ?string $content_type = null): Email
     {
         $new = clone $this;
         $new->attachments[] = Attachment::fromPath($path, $name, $content_type, true);
@@ -278,7 +278,7 @@ class Email
     /**
      * @param resource|string $data
      */
-    final public function addBinaryEmbed($data, string $name, string $content_type = null): Email
+    final public function addBinaryEmbed($data, string $name, ?string $content_type = null): Email
     {
         $new = clone $this;
         $new->attachments[] = Attachment::fromData($data, $name, $content_type, true);

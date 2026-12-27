@@ -38,7 +38,7 @@ final class Reflector
     public static function assertInterfaceString(
         string $class_string,
         string $expected_interface,
-        string $message = null
+        ?string $message = null
     ): void {
         $class_exists = class_exists($class_string);
         $interface_exists = interface_exists($expected_interface);

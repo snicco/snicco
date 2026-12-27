@@ -8,7 +8,7 @@ use Throwable;
 
 final class BadIdentifier extends SignedUrlException
 {
-    public static function for(string $id, Throwable $previous = null): BadIdentifier
+    public static function for(string $id, ?Throwable $previous = null): BadIdentifier
     {
         return new self(
             sprintf('The identifier [%s] does not exists.', $id),

@@ -231,7 +231,7 @@ final class HttpInformationProviderTest extends TestCase
      */
     private function newProvider(
         array $data = [],
-        ExceptionIdentifier $identifier = null,
+        ?ExceptionIdentifier $identifier = null,
         ExceptionTransformer ...$transformer
     ): InformationProviderWithTransformation {
         if (! isset($data[500])) {

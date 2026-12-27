@@ -19,6 +19,7 @@ use WP_Object_Cache;
 use function method_exists;
 use function sleep;
 use function time;
+use function usleep;
 use function wp_cache_flush;
 
 /**
@@ -107,5 +108,8 @@ final class WPObjectCacheSignedUrlStorageTest extends WPTestCase
     {
         /** @psalm-suppress ArgumentTypeCoercion */
         sleep($seconds);
+        // Redis can expire entries a few milliseconds late, because the object cache
+        // saves them again with a rounded lifetime.
+        usleep(200000);
     }
 }

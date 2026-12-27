@@ -382,7 +382,7 @@ final class StatefulRequestTest extends MiddlewareTestCase
         $this->assertNull($session->userId());
     }
 
-    private function getMiddleware(string $cookie_path = '/', Clock $clock = null): StatefulRequest
+    private function getMiddleware(string $cookie_path = '/', ?Clock $clock = null): StatefulRequest
     {
         $config = array_merge($this->default_config, ['path', $cookie_path]);
 

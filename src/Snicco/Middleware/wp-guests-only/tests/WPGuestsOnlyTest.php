@@ -141,8 +141,8 @@ final class WPGuestsOnlyTest extends MiddlewareTestCase
 
     private function newMiddleware(
         BetterWPAPI $scopable_wp,
-        string $redirect_url = null,
-        string $json_message = null
+        ?string $redirect_url = null,
+        ?string $json_message = null
     ): WPGuestsOnly {
         return new WPGuestsOnly($redirect_url, $json_message, $scopable_wp);
     }

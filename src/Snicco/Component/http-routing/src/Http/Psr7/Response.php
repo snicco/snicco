@@ -280,7 +280,7 @@ class Response implements ResponseInterface
             ->withBody($json);
     }
 
-    final public function isRedirect(string $location = null): bool
+    final public function isRedirect(?string $location = null): bool
     {
         return in_array($this->getStatusCode(), [201, 301, 302, 303, 307, 308], true)
             && (null === $location || $location === $this->getHeaderLine('Location'));

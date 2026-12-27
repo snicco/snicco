@@ -19,7 +19,7 @@ final class IlluminateContainerAdapter extends DIContainer
 
     private bool $locked = false;
 
-    public function __construct(Container $container = null)
+    public function __construct(?Container $container = null)
     {
         $this->illuminate_container = $container ?? new Container();
     }

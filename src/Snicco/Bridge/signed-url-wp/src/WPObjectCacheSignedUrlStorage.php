@@ -17,7 +17,7 @@ final class WPObjectCacheSignedUrlStorage implements SignedUrlStorage
 
     private CacheAPI $wp;
 
-    public function __construct(string $cache_group, CacheAPI $wp = null)
+    public function __construct(string $cache_group, ?CacheAPI $wp = null)
     {
         $this->cache_group = $cache_group;
         $this->wp = $wp ?: new CacheAPI();

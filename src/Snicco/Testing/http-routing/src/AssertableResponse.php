@@ -150,7 +150,7 @@ final class AssertableResponse
         return $this;
     }
 
-    public function assertRedirect(string $location = null, int $status = null): AssertableResponse
+    public function assertRedirect(?string $location = null, ?int $status = null): AssertableResponse
     {
         $this->assertIsRedirectStatus();
 
@@ -224,7 +224,7 @@ final class AssertableResponse
         return new AssertableCookie($headers[0]);
     }
 
-    public function assertRedirectPath(string $path, int $status = null): AssertableResponse
+    public function assertRedirectPath(string $path, ?int $status = null): AssertableResponse
     {
         $this->assertIsRedirectStatus();
 

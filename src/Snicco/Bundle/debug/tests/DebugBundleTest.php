@@ -140,7 +140,7 @@ final class DebugBundleTest extends TestCase
         $pipeline = $kernel->container()
             ->make(MiddlewarePipeline::class);
 
-        $request = Request::fromPsr(new ServerRequest('/GET', '/foo'))
+        $request = Request::fromPsr(new ServerRequest('GET', '/foo'))
             ->withHeader('accept', 'text/html');
 
         $response = $pipeline->send($request)
@@ -172,7 +172,7 @@ final class DebugBundleTest extends TestCase
         $pipeline = $kernel->container()
             ->make(MiddlewarePipeline::class);
 
-        $request = Request::fromPsr(new ServerRequest('/GET', '/foo'))
+        $request = Request::fromPsr(new ServerRequest('GET', '/foo'))
             ->withHeader('accept', 'application/json');
 
         $response = $pipeline->send($request)
@@ -210,7 +210,7 @@ final class DebugBundleTest extends TestCase
         $pipeline = $kernel->container()
             ->make(MiddlewarePipeline::class);
 
-        $request = Request::fromPsr(new ServerRequest('/GET', '/foo'))
+        $request = Request::fromPsr(new ServerRequest('GET', '/foo'))
             ->withHeader('accept', 'application/json');
 
         $response = $pipeline->send($request)
@@ -240,7 +240,7 @@ final class DebugBundleTest extends TestCase
         $pipeline = $kernel->container()
             ->make(MiddlewarePipeline::class);
 
-        $request = Request::fromPsr(new ServerRequest('/GET', '/foo'))
+        $request = Request::fromPsr(new ServerRequest('GET', '/foo'))
             ->withHeader('accept', 'text/plain');
 
         $response = $pipeline->send($request)
@@ -268,7 +268,7 @@ final class DebugBundleTest extends TestCase
         $pipeline = $kernel->container()
             ->make(MiddlewarePipeline::class);
 
-        $request = Request::fromPsr(new ServerRequest('/GET', '/foo'))
+        $request = Request::fromPsr(new ServerRequest('GET', '/foo'))
             ->withHeader('accept', 'text/html');
 
         $response = $pipeline->send($request)

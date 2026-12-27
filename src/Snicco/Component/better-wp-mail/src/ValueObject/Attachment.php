@@ -53,7 +53,7 @@ final class Attachment
      *
      * @throws Exception random bytes can't be generated for the content id
      */
-    private function __construct($body, string $filename, string $content_type = null, bool $inline = false)
+    private function __construct($body, string $filename, ?string $content_type = null, bool $inline = false)
     {
         $this->content_type = $content_type;
         $this->filename = $filename;
@@ -78,8 +78,8 @@ final class Attachment
      */
     public static function fromPath(
         string $path,
-        string $name = null,
-        string $content_type = null,
+        ?string $name = null,
+        ?string $content_type = null,
         bool $inline = false
     ): Attachment {
         if (! is_readable($path)) {
@@ -104,7 +104,7 @@ final class Attachment
     public static function fromData(
         $data,
         string $filename,
-        string $content_type = null,
+        ?string $content_type = null,
         bool $inline = false
     ): Attachment {
         if (! is_string($data) && ! is_resource($data)) {

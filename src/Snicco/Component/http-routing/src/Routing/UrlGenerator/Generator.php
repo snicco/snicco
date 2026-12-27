@@ -44,7 +44,7 @@ final class Generator implements UrlGenerator
         Routes $routes,
         UrlGenerationContext $request_context,
         AdminArea $admin_area,
-        UrlEncoder $encoder = null
+        ?UrlEncoder $encoder = null
     ) {
         $this->routes = $routes;
         $this->context = $request_context;

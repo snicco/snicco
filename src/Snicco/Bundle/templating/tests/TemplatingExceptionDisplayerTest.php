@@ -118,7 +118,7 @@ final class TemplatingExceptionDisplayerTest extends TestCase
     private function getInformation(
         int $status_code,
         string $id,
-        ServerRequestInterface $request = null
+        ?ServerRequestInterface $request = null
     ): ExceptionInformation {
         return new ExceptionInformation(
             $status_code,

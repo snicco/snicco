@@ -19,8 +19,8 @@ use Snicco\Component\HttpRouting\Routing\UrlGenerator\UrlGenerator;
 trait CreateUrlGenerator
 {
     final protected function createUrlGenerator(
-        UrlGenerationContext $context = null,
-        Routes $routes = null
+        ?UrlGenerationContext $context = null,
+        ?Routes $routes = null
     ): UrlGenerator {
         return new Generator(
             $routes ?? new RouteCollection([]),

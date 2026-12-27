@@ -80,7 +80,7 @@ final class RoutingTestController
         return sprintf('dynamic:%d:%s', $id, $name);
     }
 
-    public function bandSong(string $band, string $song = null): string
+    public function bandSong(string $band, ?string $song = null): string
     {
         if ($song) {
             return sprintf('Show song [%s] of band [%s].', $song, $band);

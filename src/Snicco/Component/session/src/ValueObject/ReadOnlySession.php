@@ -51,7 +51,7 @@ final class ReadOnlySession implements ImmutableSession
         return $this->session->has($key);
     }
 
-    public function hasOldInput(string $key = null): bool
+    public function hasOldInput(?string $key = null): bool
     {
         return $this->session->hasOldInput($key);
     }
@@ -76,7 +76,7 @@ final class ReadOnlySession implements ImmutableSession
         return $this->session->missing($keys);
     }
 
-    public function oldInput(string $key = null, $default = null)
+    public function oldInput(?string $key = null, $default = null)
     {
         return $this->session->oldInput($key, $default);
     }

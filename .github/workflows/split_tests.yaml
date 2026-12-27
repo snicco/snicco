@@ -11,7 +11,7 @@ jobs:
 
   should_run:
     name: 'Generate diff'
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-24.04
     outputs:
       files: ${{ steps.get_diff.outputs.php_files }}
     steps:
@@ -35,7 +35,7 @@ jobs:
     name: 'Provide affected package matrix'
     needs: should_run
     if: ${{ needs.should_run.outputs.files != '[]' && needs.should_run.outputs.files != '' }}
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-24.04
     outputs:
       phpunit: ${{ toJson(fromJson(steps.affected_packages.outputs.matrix).phpunit) }}
       codeception: ${{ toJson(fromJson(steps.affected_packages.outputs.matrix).codeception) }}
@@ -57,7 +57,7 @@ jobs:
     name: 'PHPUnit split tests'
     needs: provide_affected_packages
     if: ${{ needs.provide_affected_packages.outputs.phpunit != '[]' }}
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
@@ -95,7 +95,7 @@ jobs:
     name: 'Codeception split tests'
     needs: provide_affected_packages
     if: ${{ needs.provide_affected_packages.outputs.codeception != '[]' }}
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
@@ -128,7 +128,6 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
-          tools: wp-cli
           coverage: none
           ini-values: error_reporting=E_ALL
 
@@ -136,6 +135,14 @@ jobs:
         uses: ramsey/composer-install@v1
         with:
           dependency-versions: ${{ matrix.dependencies }}
+
+      # The setup action downloads WP-CLI without retrying and continues if that fails.
+      - name: 'Install WP-CLI'
+        run: |
+          curl -fsSL --retry 8 --retry-all-errors --retry-max-time 180 -o wp-cli.phar https://github.com/wp-cli/wp-cli/releases/download/v3.0.1/wp-cli-3.0.1.phar
+          chmod +x wp-cli.phar
+          sudo mv wp-cli.phar /usr/local/bin/wp
+          wp --version
 
         # The config values must match the ones in env.testing.dist
       - name: 'Download WordPress [${{ matrix.wp }}]'
@@ -172,7 +179,7 @@ jobs:
     name: 'Split tests'
     if: always()
     needs: [ phpunit_split_tests, codeception_split_tests ]
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-24.04
     steps:
       - name: 'Verify PHPUnit'
         run: |

@@ -65,7 +65,7 @@ final class WPCLIApplication
      */
     private $error_handler;
 
-    public function __construct(string $name, CommandLoader $command_loader, Logger $logger = null)
+    public function __construct(string $name, CommandLoader $command_loader, ?Logger $logger = null)
     {
         $this->name = str_replace(' ', '-', $name);
         $this->command_loader = $command_loader;
@@ -107,7 +107,7 @@ final class WPCLIApplication
     /**
      * @param callable(string, callable, array)|null $add_command
      */
-    public function registerCommands(callable $add_command = null): void
+    public function registerCommands(?callable $add_command = null): void
     {
         if ($this->commands_registered) {
             throw new LogicException('Commands are already registered.');

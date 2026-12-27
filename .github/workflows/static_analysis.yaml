@@ -7,7 +7,7 @@ jobs:
 
   diff:
     name: 'Generate diff'
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-24.04
     outputs:
       php: ${{ steps.diff.outputs.php }}
       composer: ${{ steps.diff.outputs.composer }}
@@ -31,7 +31,7 @@ jobs:
   static_analysis:
     name: ${{ matrix.actions.name }}
     needs: diff
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
@@ -47,7 +47,7 @@ jobs:
           - name: 'Composer unused'
             should_run: ${{ needs.diff.outputs.php == 'true' || needs.diff.outputs.composer == 'true' }}
             run: |
-              curl -LS https://github.com/composer-unused/composer-unused/releases/download/0.7.12/composer-unused.phar -o composer-unused.phar
+              curl -LS https://github.com/composer-unused/composer-unused/releases/download/0.8.11/composer-unused.phar -o composer-unused.phar
               sudo chmod +x composer-unused.phar
               sudo mv composer-unused.phar /usr/local/bin/composer-unused
               composer-unused
@@ -83,7 +83,7 @@ jobs:
 
   check_matrix:
     name: 'Static Analysis'
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-24.04
     needs: static_analysis
     if: ${{ always() }}
     steps:

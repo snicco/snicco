@@ -22,7 +22,7 @@ final class MiddlewareRecursion extends InvalidArgumentException
     /**
      * @param string[] $build_trace
      */
-    public function __construct(array $build_trace, string $first_duplicate, Throwable $prev = null)
+    public function __construct(array $build_trace, string $first_duplicate, ?Throwable $prev = null)
     {
         $this->build_trace = $build_trace;
         $this->first_duplicate = $first_duplicate;

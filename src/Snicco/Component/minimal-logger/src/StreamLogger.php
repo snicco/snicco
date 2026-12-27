@@ -32,7 +32,7 @@ final class StreamLogger extends AbstractLogger
      */
     private $stream;
 
-    public function __construct(string $log_file, string $channel, Formatter $formatter = null)
+    public function __construct(string $log_file, string $channel, ?Formatter $formatter = null)
     {
         $this->formatter = $formatter ?: new HumanReadableFormatter();
         $this->log_file = $log_file;

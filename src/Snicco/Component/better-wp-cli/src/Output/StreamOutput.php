@@ -27,7 +27,7 @@ final class StreamOutput extends OutputWithVerbosity
     /**
      * @param resource $stream
      */
-    public function __construct($stream, int $verbosity = Verbosity::NORMAL, bool $decorated = null)
+    public function __construct($stream, int $verbosity = Verbosity::NORMAL, ?bool $decorated = null)
     {
         /** @psalm-suppress DocblockTypeContradiction */
         if (! Check::isStream($stream)) {

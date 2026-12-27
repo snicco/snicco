@@ -18,7 +18,7 @@ final class PimpleContainerAdapter extends DIContainer
 
     private bool $locked = false;
 
-    public function __construct(Container $container = null)
+    public function __construct(?Container $container = null)
     {
         $this->pimple = $container ?? new Container();
     }

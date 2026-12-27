@@ -242,12 +242,12 @@ final class DummyApplication implements Application
         throw new BadMethodCallException('resolved() is not supported for the DummyApplication');
     }
 
-    public function resolving($abstract, Closure $callback = null): void
+    public function resolving($abstract, ?Closure $callback = null): void
     {
         throw new BadMethodCallException('resolving() is not supported for the DummyApplication');
     }
 
-    public function afterResolving($abstract, Closure $callback = null): void
+    public function afterResolving($abstract, ?Closure $callback = null): void
     {
         throw new BadMethodCallException('afterResolving() is not supported for the DummyApplication');
     }

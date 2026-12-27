@@ -12,6 +12,7 @@ use Snicco\Component\TestableClock\Clock;
 use Snicco\Component\TestableClock\TestClock;
 
 use function sleep;
+use function usleep;
 
 /**
  * @internal
@@ -31,5 +32,7 @@ final class WPObjectCacheDriverTest extends WPTestCase
     protected function travelIntoFuture(TestClock $clock, int $seconds): void
     {
         sleep($seconds);
+        // Redis can expire entries a few milliseconds late.
+        usleep(200000);
     }
 }

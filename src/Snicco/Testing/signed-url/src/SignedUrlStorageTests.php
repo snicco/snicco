@@ -22,10 +22,16 @@ trait SignedUrlStorageTests
     final public function garbage_collection_works(): void
     {
         $storage = $this->createStorage($clock = new TestClock());
+        // Using the real time here fails if a new second starts after the test clock was created.
+        $now = $clock->currentTimestamp();
 
-        $storage->store($foo_url = $this->createSignedUrl('/foo?signature=foo_signature', 'foo_signature', 2, 10));
+        $storage->store(
+            $foo_url = $this->createSignedUrl('/foo?signature=foo_signature', 'foo_signature', 2, 10, $now)
+        );
 
-        $storage->store($bar_url = $this->createSignedUrl('/bar?signature=bar_signature', 'bar_signature', 3, 10));
+        $storage->store(
+            $bar_url = $this->createSignedUrl('/bar?signature=bar_signature', 'bar_signature', 3, 10, $now)
+        );
 
         $this->advanceTime(2, $clock);
 
@@ -110,9 +116,10 @@ trait SignedUrlStorageTests
         string $link_target,
         string $signature,
         int $expires_in = 10,
-        int $max_usage = 1
+        int $max_usage = 1,
+        ?int $now = null
     ): SignedUrl {
-        return SignedUrl::create($link_target, $link_target, $signature, time() + $expires_in, $max_usage);
+        return SignedUrl::create($link_target, $link_target, $signature, ($now ?? time()) + $expires_in, $max_usage);
     }
 
     /**

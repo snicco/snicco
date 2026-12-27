@@ -202,7 +202,7 @@ final class RouteSegmentsTest extends HttpRunnerTestCase
         $response = $this->frontendRequest('/static/foo/bar/baz');
         $this->assertResponseBody('foo:bar:baz', $response);
 
-        $response = $this->frontendRequest('POST', [], '/static');
+        $response = $this->frontendRequest('/static', [], 'POST');
         $this->assertResponseBody('', $response);
     }
 

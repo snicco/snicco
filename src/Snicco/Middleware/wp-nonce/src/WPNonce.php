@@ -31,7 +31,7 @@ final class WPNonce
     /**
      * @param array<string,int|string> $args
      */
-    public function __invoke(string $route_name = null, array $args = []): string
+    public function __invoke(?string $route_name = null, array $args = []): string
     {
         if (null === $route_name) {
             $nonce_action = $this->current_path;

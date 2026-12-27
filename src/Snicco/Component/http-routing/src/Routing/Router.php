@@ -73,7 +73,7 @@ final class Router
         ?RouteCache $cache = null,
         ?AdminArea $admin_area = null,
         ?UrlEncoder $url_encoder = null,
-        RouteConditionFactory $condition_factory = null
+        ?RouteConditionFactory $condition_factory = null
     ) {
         $this->context = $context;
         $this->route_loader = $loader;

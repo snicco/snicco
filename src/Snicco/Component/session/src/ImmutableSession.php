@@ -53,9 +53,9 @@ interface ImmutableSession
      *
      * @return mixed
      */
-    public function oldInput(string $key = null, $default = null);
+    public function oldInput(?string $key = null, $default = null);
 
-    public function hasOldInput(string $key = null): bool;
+    public function hasOldInput(?string $key = null): bool;
 
     /**
      * Return all USER-PROVIDED entries in the session.

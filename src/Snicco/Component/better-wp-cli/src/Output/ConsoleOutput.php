@@ -22,8 +22,8 @@ final class ConsoleOutput extends OutputWithVerbosity implements ConsoleOutputIn
 
     public function __construct(
         int $verbosity = Verbosity::NORMAL,
-        bool $colors_stdout = null,
-        bool $colors_stderr = null
+        ?bool $colors_stdout = null,
+        ?bool $colors_stderr = null
     ) {
         $this->stdout = new StreamOutput($this->openStdout(), $verbosity, $colors_stdout);
         $this->stderr = new StreamOutput($this->openStderr(), $verbosity, $colors_stderr);

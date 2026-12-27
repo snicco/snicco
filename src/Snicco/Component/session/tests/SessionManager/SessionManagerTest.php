@@ -562,8 +562,8 @@ final class SessionManagerTest extends TestCase
      */
     private function getSessionManager(
         ?TestClock $clock = null,
-        array $config = null,
-        SessionEventDispatcher $event_dispatcher = null
+        ?array $config = null,
+        ?SessionEventDispatcher $event_dispatcher = null
     ): SessionManger {
         $default = [
             'path' => '/',

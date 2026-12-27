@@ -50,8 +50,8 @@ final class InputArgument implements InputDefinition
         string $name,
         string $description = '',
         int $flags = self::REQUIRED,
-        string $default = null,
-        array $allowed_values = null
+        ?string $default = null,
+        ?array $allowed_values = null
     ) {
         /** @psalm-suppress TypeDoesNotContainType */
         if ('' === $name) {

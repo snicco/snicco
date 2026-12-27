@@ -8,6 +8,8 @@ use mysqli;
 use ReflectionException;
 use ReflectionProperty;
 
+use const PHP_VERSION_ID;
+
 final class MysqliFactory
 {
     /**
@@ -18,12 +20,14 @@ final class MysqliFactory
         $wpdb = $GLOBALS['wpdb'];
 
         $dbh = new ReflectionProperty($wpdb, 'dbh');
-        $dbh->setAccessible(true);
+        // Private/protected properties are always accessible via reflection since PHP 8.1.
+        // Calling setAccessible() is deprecated as of PHP 8.5.
+        if (PHP_VERSION_ID < 80100) {
+            $dbh->setAccessible(true);
+        }
 
         /** @var mysqli $mysqli */
         $mysqli = $dbh->getValue($wpdb);
-
-        $dbh->setAccessible(false);
 
         return $mysqli;
     }

@@ -89,5 +89,12 @@
     },
     "license": "LGPL-3.0-only",
     "minimum-stability": "dev",
-    "prefer-stable": true
+    "prefer-stable": true,
+    "config": {
+        "audit": {
+            "ignore": {
+                "nesbot/carbon": "No patched release supports PHP 7.4 and illuminate 8."
+            }
+        }
+    }
 }

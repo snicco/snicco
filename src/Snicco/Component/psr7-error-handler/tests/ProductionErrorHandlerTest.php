@@ -376,7 +376,7 @@ final class ProductionErrorHandlerTest extends TestCase
     private function createErrorHandler(
         array $displayers = [],
         array $transformers = [],
-        LoggerInterface $logger = null
+        ?LoggerInterface $logger = null
     ): ProductionErrorHandler {
         $filters = new Delegating(new Verbosity(false), new ContentType(), new CanDisplay());
 

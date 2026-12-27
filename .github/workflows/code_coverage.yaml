@@ -12,7 +12,7 @@ jobs:
   phpunit_coverage:
     name: 'PHPUnit coverage'
     if: github.repository == 'snicco/snicco'
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-24.04
     steps:
       - name: 'Checkout code'
         uses: actions/checkout@v2
@@ -35,7 +35,7 @@ jobs:
           composer phpunit:all -- --coverage-clover phpunit-coverage.xml
 
       - name: 'Archive code coverage artifacts'
-        uses: actions/upload-artifact@v2
+        uses: actions/upload-artifact@v4
         with:
           name: phpunit-coverage.xml
           path: phpunit-coverage.xml
@@ -52,7 +52,7 @@ jobs:
   codeception_coverage:
     name: 'Codeception coverage'
     if: github.repository == 'snicco/snicco'
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-24.04
     services:
       mysql:
         image: mysql:8.0.21
@@ -80,12 +80,19 @@ jobs:
         uses: shivammathur/setup-php@16011a795d747d5f45038f96371c3b98aec5669d
         with:
           php-version: 7.4
-          tools: wp-cli
           coverage: xdebug3
           ini-values: error_reporting=E_ALL
 
       - name: 'Install composer dependencies'
         uses: "ramsey/composer-install@v1"
+
+      # The setup action downloads WP-CLI without retrying and continues if that fails.
+      - name: 'Install WP-CLI'
+        run: |
+          curl -fsSL --retry 8 --retry-all-errors --retry-max-time 180 -o wp-cli.phar https://github.com/wp-cli/wp-cli/releases/download/v3.0.1/wp-cli-3.0.1.phar
+          chmod +x wp-cli.phar
+          sudo mv wp-cli.phar /usr/local/bin/wp
+          wp --version
 
       # The config values here must match the ones in env.testing.dist
       - name: Download WordPress 5.9
@@ -107,7 +114,7 @@ jobs:
           composer codeception:all -- --coverage-xml codeception-coverage.xml
 
       - name: 'Archive code coverage results'
-        uses: actions/upload-artifact@v2
+        uses: actions/upload-artifact@v4
         with:
           name: codeception-coverage.xml
           path: _output/codeception-coverage.xml

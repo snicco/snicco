@@ -33,9 +33,9 @@ final class Question
     public function __construct(
         string $question,
         string $default = '',
-        callable $validator = null,
-        int $attempts = null,
-        callable $normalizer = null,
+        ?callable $validator = null,
+        ?int $attempts = null,
+        ?callable $normalizer = null,
         bool $hidden = false,
         bool $allow_visible_fallback = false
     ) {

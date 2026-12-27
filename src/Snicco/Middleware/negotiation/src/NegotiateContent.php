@@ -14,6 +14,9 @@ use Snicco\Component\Psr7ErrorHandler\HttpException;
 
 final class NegotiateContent extends Middleware
 {
+    /**
+     * @var array<string, array{extension?: string[], mime-type?: string[], charset?: bool}>
+     */
     private array $content_types;
 
     /**
@@ -35,7 +38,7 @@ final class NegotiateContent extends Middleware
      * }
      * > $content_types
      */
-    public function __construct(array $languages, array $content_types = null, array $charsets = null)
+    public function __construct(array $languages, ?array $content_types = null, ?array $charsets = null)
     {
         $this->languages = $languages;
         $this->charsets = $charsets ?: ['UTF-8'];
@@ -44,6 +47,12 @@ final class NegotiateContent extends Middleware
 
     protected function handle(Request $request, NextMiddleware $next): ResponseInterface
     {
+        /**
+         * The library also accepts custom format definitions, but documents its
+         * parameter as string[].
+         *
+         * @psalm-suppress InvalidArgument
+         */
         $content_type = new ContentType($this->content_types);
         $content_type->charsets($this->charsets);
         $content_type->errorResponse($this->responseFactory());

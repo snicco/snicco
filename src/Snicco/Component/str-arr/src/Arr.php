@@ -88,7 +88,7 @@ final class Arr
      *      $default is null ? TVal|null : TVal
      * )
      */
-    public static function first(iterable $array, Closure $condition = null, $default = null)
+    public static function first(iterable $array, ?Closure $condition = null, $default = null)
     {
         if (null !== $condition) {
             foreach ($array as $key => $value) {

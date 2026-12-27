@@ -51,8 +51,8 @@ final class InputOption implements InputDefinition
         string $name,
         string $description = '',
         int $flags = self::OPTIONAL,
-        string $default = null,
-        array $allowed_values = null
+        ?string $default = null,
+        ?array $allowed_values = null
     ) {
         /** @psalm-suppress TypeDoesNotContainType */
         if ('' === $name) {
