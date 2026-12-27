@@ -31,8 +31,10 @@ return static function (ContainerConfigurator $containerConfigurator): void {
             // (expect the testing packages).
             'phpunit/phpunit' => '^9.5.13',
             'codeception/codeception' => '^4.1.29',
+            // Codeception 4 requires files that were moved in gherkin 4.13.
+            'behat/gherkin' => '^4.4 <4.13',
             'symplify/monorepo-builder' => '9.4.70',
-            'vlucas/phpdotenv' => '5.4.1',
+            'vlucas/phpdotenv' => '^5.8.1',
             'lucatume/wp-browser' => '~3.1.4',
             'vimeo/psalm' => '4.22.0',
             'symplify/easy-coding-standard' => '10.1.2',

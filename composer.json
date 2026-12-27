@@ -57,6 +57,7 @@
     },
     "require-dev": {
         "ext-curl": "*",
+        "behat/gherkin": "^4.4 <4.13",
         "cache/array-adapter": "^1.0.0",
         "cache/integration-tests": "0.17.0",
         "codeception/module-cli": "^1.1.1",
@@ -71,7 +72,7 @@
         "symplify/easy-coding-standard": "10.1.2",
         "symplify/monorepo-builder": "9.4.70",
         "vimeo/psalm": "4.22.0",
-        "vlucas/phpdotenv": "5.4.1",
+        "vlucas/phpdotenv": "^5.8.1",
         "wp-cli/wp-cli": "^2.6"
     },
     "autoload": {
@@ -205,6 +206,12 @@
         "allow-plugins": {
             "cweagans/composer-patches": true,
             "php-http/discovery": false
+        },
+        "audit": {
+            "ignore": {
+                "laminas/laminas-diactoros": "No patched release supports PHP 7.4.",
+                "nesbot/carbon": "No patched release supports PHP 7.4 and illuminate 8."
+            }
         }
     },
     "scripts": {
